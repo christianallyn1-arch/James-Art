@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#171717" />
+  <title>James Artwork</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" />
+        <div>
+          <strong>James Artwork</strong>
+          <small>Create. Edit. Perfect.</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="undoBtn" title="Undo">↶</button>
+        <button id="redoBtn" title="Redo">↷</button>
+        <button id="saveBtn">Save</button>
+        <button id="exportBtn" class="primary">Export</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace">
+        <div id="stageWrap">
+          <div id="stage" aria-label="Artwork canvas">
+            <div id="grid"></div>
+            <div id="emptyHint">
+              <h2>Start your artwork</h2>
+              <p>Add a background or photo, then place each person, rider, horse, logo, or object on its own layer.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="tool primary">
+            Add Photo
+            <input id="addImageInput" type="file" accept="image/*" multiple hidden />
+          </label>
+          <label class="tool">
+            Background
+            <input id="backgroundInput" type="file" accept="image/*" hidden />
+          </label>
+          <button id="textBtn" class="tool">Add Text</button>
+          <button id="gridBtn" class="tool">Grid</button>
+          <button id="fitBtn" class="tool">Fit</button>
+          <button id="resetBtn" class="tool danger">New</button>
+        </div>
+      </section>
+
+      <aside class="sidepanel">
+        <div class="panel-tabs">
+          <button class="tab active" data-tab="layers">Layers</button>
+          <button class="tab" data-tab="edit">Edit</button>
+          <button class="tab" data-tab="projects">Projects</button>
+        </div>
+
+        <div id="layersPanel" class="panel active">
+          <div class="panel-heading">
+            <strong>Layers</strong>
+            <button id="selectNoneBtn">Clear selection</button>
+          </div>
+          <div id="layerList"></div>
+        </div>
+
+        <div id="editPanel" class="panel">
+          <div id="noSelection">Select a layer to edit it.</div>
+          <div id="editControls" hidden>
+            <label>Name <input id="layerName" /></label>
+            <div class="row">
+              <label>X <input id="posX" type="number" /></label>
+              <label>Y <input id="posY" type="number" /></label>
+            </div>
+            <div class="row">
+              <label>Width <input id="layerW" type="number" min="10" /></label>
+              <label>Height <input id="layerH" type="number" min="10" /></label>
+            </div>
+            <label>Rotation <input id="rotation" type="range" min="-180" max="180" value="0" /></label>
+            <label>Opacity <input id="opacity" type="range" min="0" max="100" value="100" /></label>
+            <div class="button-grid">
+              <button id="flipHBtn">Flip H</button>
+              <button id="flipVBtn">Flip V</button>
+              <button id="duplicateBtn">Duplicate</button>
+              <button id="lockBtn">Lock</button>
+              <button id="upBtn">Move Up</button>
+              <button id="downBtn">Move Down</button>
+              <button id="deleteBtn" class="danger">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projectsPanel" class="panel">
+          <div class="panel-heading">
+            <strong>Saved Projects</strong>
+            <button id="refreshProjectsBtn">Refresh</button>
+          </div>
+          <div id="projectList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
